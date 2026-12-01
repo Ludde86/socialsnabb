@@ -184,8 +184,6 @@ function App() {
 
   // Sätter ihop veckoplanens alla dagar till en enda text
   // och kopierar sedan hela planen till urklipp.
-  // Sätter ihop veckoplanens alla dagar till en enda text
-  // och kopierar sedan hela planen till urklipp.
   const kopieraVeckoplan = () => {
     const veckoplanText = skapaVeckoplanText(veckoplan, veckostrategi);
 

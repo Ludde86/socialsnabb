@@ -7,6 +7,8 @@ export const kampanjForslag = {
 
       prefill: "Veckans pizza - ",
 
+      exampleOffer: "Vesuvio för 99 kr",
+
       strategy: {
         strategyType: "fomo_offer",
 
@@ -24,6 +26,8 @@ export const kampanjForslag = {
       label: "🥗 Dagens lunch",
 
       prefill: "Dagens lunch - ",
+
+      exampleOffer: "Lunch inklusive dryck för 119 kr",
 
       strategy: {
         strategyType: "daily_offer",
@@ -43,6 +47,8 @@ export const kampanjForslag = {
 
       prefill: "Familjepaket - ",
 
+      exampleOffer: "2 valfria pizzor och läsk för 249 kr",
+
       strategy: {
         strategyType: "bundle_upsell",
 
@@ -60,6 +66,8 @@ export const kampanjForslag = {
       label: "⚽ Matchkväll",
 
       prefill: "Matchkväll - ",
+
+      exampleOffer: "15% rabatt före avspark",
 
       strategy: {
         strategyType: "event_tie_in",
@@ -79,6 +87,8 @@ export const kampanjForslag = {
       label: "🔥 Ny meny",
 
       prefill: "Ny meny - ",
+
+      exampleOffer: "Gratis dryck vid köp av nyheten",
 
       strategy: {
         strategyType: "novelty_launch",

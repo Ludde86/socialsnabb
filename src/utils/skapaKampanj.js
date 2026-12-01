@@ -5,19 +5,8 @@ export function skapaKampanj({
   langd,
   aktivStrategi,
 }) {
-  console.log({
-    foretag,
-    tema,
-    erbjudande,
-    langd,
-    aktivStrategi,
-  });
-
   let strategi = "";
   let inlagg = [];
-
-  console.log("längd: ", langd);
-  console.log("Strategi i motorn:", aktivStrategi);
 
   if (langd === "3 dagar") {
     strategi = "Lanseringen → Sista chansen";
@@ -56,13 +45,47 @@ export function skapaKampanj({
   if (langd === "1 vecka") {
     strategi = "Nyheten → Värdet → Påminnelsen";
 
+    let nyhetText = `${foretag} presenterar ${tema}. ${erbjudande}`;
+
+    let vardeText = `Därför ska du inte missa ${erbjudande}.`;
+
+    let paminnelseText = `Snart är det för sent att ta del av ${erbjudande}.`;
+
+    let nyhetBild = `Bild som visar ${tema.toLowerCase()}`;
+
+    let vardeBild = "Visa fördelarna med erbjudandet";
+
+    let paminnelseBild = "Nedräkning eller begränsad tillgång";
+
+    if (aktivStrategi?.strategyType === "fomo_offer") {
+      nyhetText = `🍕 Den här veckan har vi något extra gott!\n\n${tema}\n\n${erbjudande}\n\n${aktivStrategi.cta}`;
+
+      vardeText = `🍕 Missa inte veckans pizza!\n\n${erbjudande}\n\nPassa på medan den finns kvar.`;
+
+      paminnelseText = `⏰ Sista dagarna!\n\n${tema}\n\n${aktivStrategi.cta}`;
+    }
+
+    if (aktivStrategi?.strategyType === "bundle_upsell") {
+      nyhetText = `👨‍👩‍👧 Samla familjen och slipp matlagningen ikväll!\n\n${tema}\n\n${erbjudande}`;
+
+      vardeText = `🍕 Perfekt för fredagsmys, filmkväll eller en enkel middag tillsammans.\n\n${erbjudande}`;
+
+      paminnelseText = `⏰ Gör kvällen lite enklare.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Familj som delar pizza runt middagsbordet";
+
+      vardeBild = "Flera pizzor och läsk uppdukade för hela familjen";
+
+      paminnelseBild = "Fredagsmys med pizza och familjekänsla";
+    }
+
     inlagg = [
       {
         id: "1",
         dag: "Måndag",
         steg: "🎯 Nyheten",
-        text: `${foretag} presenterar ${tema}. ${erbjudande}`,
-        bildIde: `Bild som visar ${tema.toLowerCase()}`,
+        text: nyhetText,
+        bildIde: nyhetBild,
         hashtags: "#kampanj",
       },
 
@@ -70,8 +93,8 @@ export function skapaKampanj({
         id: "2",
         dag: "Onsdag",
         steg: "💎 Värdet",
-        text: `Därför ska du inte missa ${erbjudande}.`,
-        bildIde: "Visa fördelarna med erbjudandet",
+        text: vardeText,
+        bildIde: vardeBild,
         hashtags: "#erbjudande",
       },
 
@@ -79,8 +102,8 @@ export function skapaKampanj({
         id: "3",
         dag: "Fredag",
         steg: "⏰ Påminnelsen",
-        text: `Snart är det för sent att ta del av ${erbjudande}.`,
-        bildIde: "Nedräkning eller begränsad tillgång",
+        text: paminnelseText,
+        bildIde: paminnelseBild,
         hashtags: "#sistachansen",
       },
     ];

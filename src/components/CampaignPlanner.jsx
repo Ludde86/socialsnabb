@@ -12,6 +12,8 @@ function CampaignPlanner({
   setAktivStrategi,
   genereraKampanj,
 }) {
+  const erbjudandePlaceholder = aktivStrategi?.goal || "15% rabatt på julbord";
+
   return (
     <div className="form-section">
       <h3>🚀 AI-kampanjplanerare</h3>
@@ -38,6 +40,8 @@ function CampaignPlanner({
 
               if (arObjekt) {
                 setAktivStrategi(forslag.strategy);
+
+                setErbjudande(forslag.exampleOffer || "");
               }
             }}
             className="button button-secondary"
@@ -61,7 +65,7 @@ function CampaignPlanner({
         type="text"
         value={erbjudande}
         onChange={(e) => setErbjudande(e.target.value)}
-        placeholder="15% rabatt på julbord"
+        placeholder={erbjudandePlaceholder}
         className="form-input"
       />
 
