@@ -57,7 +57,36 @@ export function skapaKampanj({
 
     let paminnelseBild = "Nedräkning eller begränsad tillgång";
 
-    if (aktivStrategi?.strategyType === "fomo_offer") {
+    const strategyType = aktivStrategi?.strategyType;
+
+    const strategyConfig = {
+      fomo_offer: {
+        nyhetBild: "Veckans pizza på nära håll",
+
+        vardeBild: "Närbild på pizza med färska råvaror",
+
+        paminnelseBild: "Populär pizza som snart försvinner",
+      },
+
+      bundle_upsell: {
+        nyhetBild: "Familj som delar pizza runt middagsbordet",
+
+        vardeBild: "Flera pizzor och läsk uppdukade för hela familjen",
+
+        paminnelseBild: "Fredagsmys med pizza och familjekänsla",
+      },
+
+      event_tie_in: {
+        nyhetBild: "Pizza framför en TV med sport på skärmen",
+
+        vardeBild: "Vänner samlade med pizza under matchkväll",
+
+        paminnelseBild:
+          "Matchstart närmar sig och pizzor är redo för avhämtning",
+      },
+    };
+
+    if (strategyType === "fomo_offer") {
       nyhetText = `🍕 Den här veckan har vi något extra gott!\n\n${tema}\n\n${erbjudande}\n\n${aktivStrategi.cta}`;
 
       vardeText = `🍕 Missa inte veckans pizza!\n\n${erbjudande}\n\nPassa på medan den finns kvar.`;
@@ -65,7 +94,7 @@ export function skapaKampanj({
       paminnelseText = `⏰ Sista dagarna!\n\n${tema}\n\n${aktivStrategi.cta}`;
     }
 
-    if (aktivStrategi?.strategyType === "bundle_upsell") {
+    if (strategyType === "bundle_upsell") {
       nyhetText = `👨‍👩‍👧 Samla familjen och slipp matlagningen ikväll!\n\n${tema}\n\n${erbjudande}`;
 
       vardeText = `🍕 Perfekt för fredagsmys, filmkväll eller en enkel middag tillsammans.\n\n${erbjudande}`;
@@ -77,6 +106,21 @@ export function skapaKampanj({
       vardeBild = "Flera pizzor och läsk uppdukade för hela familjen";
 
       paminnelseBild = "Fredagsmys med pizza och familjekänsla";
+    }
+
+    if (strategyType === "event_tie_in") {
+      nyhetText = `⚽ Matchkväll ikväll!\n\n${tema}\n\n${erbjudande}`;
+
+      vardeText = `🍕 Ladda upp inför matchen med något gott att äta.\n\n${erbjudande}`;
+
+      paminnelseText = `⏰ Beställ i god tid före avspark.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Pizza framför en TV med sport på skärmen";
+
+      vardeBild = "Vänner samlade med pizza under matchkväll";
+
+      paminnelseBild =
+        "Matchstart närmar sig och pizzor är redo för avhämtning";
     }
 
     inlagg = [

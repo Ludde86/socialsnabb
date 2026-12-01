@@ -11,6 +11,8 @@ function CampaignPlanner({
   aktivStrategi,
   setAktivStrategi,
   genereraKampanj,
+  aktivQuickAction,
+  setAktivQuickAction,
 }) {
   const erbjudandePlaceholder = aktivStrategi?.goal || "15% rabatt på julbord";
 
@@ -40,7 +42,8 @@ function CampaignPlanner({
 
               if (arObjekt) {
                 setAktivStrategi(forslag.strategy);
-
+                setAktivQuickAction(forslag);
+                console.log("Förslag: ", forslag);
                 setErbjudande(forslag.exampleOffer || "");
               }
             }}

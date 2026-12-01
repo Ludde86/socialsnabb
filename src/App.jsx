@@ -77,6 +77,7 @@ function App() {
   const [erbjudande, setErbjudande] = useState("");
   const [langd, setLangd] = useState("1 vecka");
   const [aktivStrategi, setAktivStrategi] = useState(null);
+  const [aktivQuickAction, setAktivQuickAction] = useState(null);
 
   // ====================
   // FUNKTIONER
@@ -414,6 +415,7 @@ function App() {
       erbjudande,
       langd,
       aktivStrategi,
+      aktivQuickAction,
     });
 
     setKampanj(nyKampanj);
@@ -472,6 +474,8 @@ function App() {
           aktivStrategi={aktivStrategi}
           setAktivStrategi={setAktivStrategi}
           genereraKampanj={genereraKampanj}
+          aktivQuickAction={aktivQuickAction}
+          setAktivQuickAction={setAktivQuickAction}
         />
 
         <ButtonsSection
