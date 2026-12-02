@@ -4,9 +4,12 @@ export function skapaKampanj({
   erbjudande,
   langd,
   aktivStrategi,
+  aktivQuickAction,
 }) {
   let strategi = "";
   let inlagg = [];
+
+  const titel = aktivQuickAction?.displayTitle || tema;
 
   if (langd === "3 dagar") {
     strategi = "Lanseringen → Sista chansen";
@@ -109,7 +112,7 @@ export function skapaKampanj({
     }
 
     if (strategyType === "event_tie_in") {
-      nyhetText = `⚽ Matchkväll ikväll!\n\n${tema}\n\n${erbjudande}`;
+      nyhetText = `⚽ Matchkväll ikväll!\n\nLadda upp inför avspark med vårt erbjudande:\n\n${erbjudande}`;
 
       vardeText = `🍕 Ladda upp inför matchen med något gott att äta.\n\n${erbjudande}`;
 
@@ -121,6 +124,90 @@ export function skapaKampanj({
 
       paminnelseBild =
         "Matchstart närmar sig och pizzor är redo för avhämtning";
+    }
+
+    if (strategyType === "daily_offer") {
+      nyhetText = `🥗 Dagens lunch är serverad!\n\n${erbjudande}`;
+
+      vardeText = `🍽️ En prisvärd och smidig lunch mitt i dagen.\n\n${erbjudande}`;
+
+      paminnelseText = `⏰ Passa på innan lunchen är slut.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Dagens lunch upplagd och serveringsklar";
+
+      vardeBild = "Lunchgäst som äter dagens lunch";
+
+      paminnelseBild = "Nyserverad lunch redo att hämtas";
+    }
+
+    if (strategyType === "novelty_launch") {
+      nyhetText = `🔥 Något nytt har landat på menyn!\n\n${erbjudande}`;
+
+      vardeText = `🍕 Upptäck nya smaker och hitta en ny favorit.\n\n${erbjudande}`;
+
+      paminnelseText = `👀 Har du testat nyheten än?\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Ny pizza eller ny rätt presenterad på ett lockande sätt";
+
+      vardeBild = "Närbild på nya ingredienser och smaker";
+
+      paminnelseBild = "Gäst som provar en av menyens nyheter";
+    }
+
+    if (strategyType === "low_barrier_trial") {
+      nyhetText = `🏋️ Testa gymmet utan kostnad!\n\n${erbjudande}`;
+
+      vardeText = `💪 Ett perfekt sätt att känna efter om gymmet passar dig.\n\n${erbjudande}`;
+
+      paminnelseText = `✅ Ingen press, inget krav.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Person som provar gymutrustning för första gången";
+
+      vardeBild = "Ljus och välkomnande gymmiljö med tränande medlemmar";
+
+      paminnelseBild = "Reception eller entré som välkomnar nya besökare";
+    }
+
+    if (strategyType === "membership_offer") {
+      nyhetText = `🏷️ Gör en investering i dig själv!\n\n${erbjudande}`;
+
+      vardeText = `💪 Regelbunden träning ger resultat över tid.\n\n${erbjudande}`;
+
+      paminnelseText = `🔥 Börja din träningsresa idag.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Person som tränar målmedvetet på gym";
+
+      vardeBild = "Gymmedlem som använder flera olika träningsstationer";
+
+      paminnelseBild = "Motiverande gymmiljö med fokus på långsiktiga resultat";
+    }
+
+    if (strategyType === "referral_offer") {
+      nyhetText = `👥 Träning blir roligare tillsammans!\n\n${erbjudande}`;
+
+      vardeText = `🤝 Tipsa en vän och ta del av förmånen tillsammans.\n\n${erbjudande}`;
+
+      paminnelseText = `🎁 Ta chansen att belöna både dig själv och en vän.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "Två personer som tränar tillsammans på gym";
+
+      vardeBild = "Vänner som peppar varandra under träning";
+
+      paminnelseBild = "Två gymmedlemmar som checkar in tillsammans";
+    }
+
+    if (strategyType === "expert_guidance") {
+      nyhetText = `💪 Nå dina mål snabbare med personlig coachning!\n\n${erbjudande}`;
+
+      vardeText = `🎯 Få en plan anpassad efter just dina mål och förutsättningar.\n\n${erbjudande}`;
+
+      paminnelseText = `🚀 Ta nästa steg i din träning.\n\n${aktivStrategi.cta}`;
+
+      nyhetBild = "PT som instruerar en medlem under träning";
+
+      vardeBild = "Personlig tränare som visar teknik och upplägg";
+
+      paminnelseBild = "Träningspass med fokus på individuella resultat";
     }
 
     inlagg = [

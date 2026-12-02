@@ -409,6 +409,10 @@ function App() {
   };
 
   const genereraKampanj = () => {
+    console.log("Quick Action:", aktivQuickAction);
+    const titel = aktivQuickAction?.displayTitle || tema;
+
+    console.log("Titel:", titel);
     const nyKampanj = skapaKampanj({
       foretag,
       tema,

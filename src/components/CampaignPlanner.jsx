@@ -43,7 +43,6 @@ function CampaignPlanner({
               if (arObjekt) {
                 setAktivStrategi(forslag.strategy);
                 setAktivQuickAction(forslag);
-                console.log("Förslag: ", forslag);
                 setErbjudande(forslag.exampleOffer || "");
               }
             }}

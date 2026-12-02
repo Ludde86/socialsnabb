@@ -77,11 +77,112 @@ export const kampanjForslag = {
     },
   ],
   Gym: [
-    "🏋️ Gratis provträning",
-    "🏷️ Medlemskapserbjudande",
-    "💪 PT-paket",
-    "👥 Värva en vän",
-    "🔥 Nytt träningspass",
+    {
+      id: "free_trial",
+
+      label: "🏋️ Gratis provträning",
+
+      displayTitle: "Gratis provträning",
+
+      prefill: "Gratis provträning - ",
+
+      exampleOffer: "Testa gymmet gratis i 7 dagar",
+
+      strategy: {
+        strategyType: "low_barrier_trial",
+
+        goal: "Få fler att prova gymmet",
+
+        angle: "Sänk tröskeln och minska osäkerheten",
+
+        cta: "Boka din gratis provträning idag",
+      },
+    },
+    {
+      id: "membership_offer",
+
+      label: "🏷️ Medlemskapserbjudande",
+
+      displayTitle: "Medlemskapserbjudande",
+
+      prefill: "Medlemskapserbjudande - ",
+
+      exampleOffer: "Träna för 299 kr/mån de första 3 månaderna",
+
+      strategy: {
+        strategyType: "membership_offer",
+
+        goal: "Få fler långsiktiga medlemmar",
+
+        angle: "Värde, regelbundenhet och investering i sig själv",
+
+        cta: "Teckna medlemskap idag",
+      },
+    },
+
+    {
+      id: "pt_package",
+
+      label: "💪 PT-paket",
+
+      displayTitle: "PT-paket",
+
+      prefill: "PT-paket - ",
+
+      exampleOffer: "3 PT-pass för 999 kr",
+
+      strategy: {
+        strategyType: "expert_guidance",
+
+        goal: "Visa värdet av personlig vägledning",
+
+        angle: "Resultat, trygghet och individuell coachning",
+
+        cta: "Boka ett samtal med en PT idag",
+      },
+    },
+    {
+      id: "refer_a_friend",
+
+      label: "👥 Värva en vän",
+
+      displayTitle: "Värva en vän",
+
+      prefill: "Värva en vän - ",
+
+      exampleOffer: "Både du och din vän får en gratis träningsvecka",
+
+      strategy: {
+        strategyType: "referral_offer",
+
+        goal: "Få befintliga medlemmar att värva nya medlemmar",
+
+        angle: "Belöning, gemenskap och att träna tillsammans",
+
+        cta: "Tipsa en vän idag",
+      },
+    },
+    {
+      id: "new_workout",
+
+      label: "🔥 Nytt träningspass",
+
+      displayTitle: "Nytt träningspass",
+
+      prefill: "Nytt träningspass - ",
+
+      exampleOffer: "Prova vårt nya Hyrox-inspirerade pass",
+
+      strategy: {
+        strategyType: "novelty_launch",
+
+        goal: "Få medlemmar att testa något nytt",
+
+        angle: "Nyfikenhet, variation och motivation",
+
+        cta: "Boka en plats på nästa pass",
+      },
+    },
   ],
   Kafé: [
     "☕ Dagens fika",
